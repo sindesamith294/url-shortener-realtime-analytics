@@ -1,6 +1,5 @@
 # ⚡ LinkSnap: Scalable URL Shortener & Real-Time Analytics Engine
 
-[![CI Pipeline](https://github.com/sindesamith294/url-shortener-realtime-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/sindesamith294/url-shortener-realtime-analytics/actions/workflows/ci.yml)
 [![Java 21](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)](https://openjdk.org)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2.5-6DB33F?logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
 [![React](https://img.shields.io/badge/React-19.3-61DAFB?logo=react&logoColor=black)](https://react.dev)
@@ -19,7 +18,7 @@
 - [Features](#-features)
 - [API Reference](#-api-reference)
 - [Local Development Setup](#-local-development-setup)
-- [Automated Testing & CI/CD](#-automated-testing--cicd)
+- [Automated Testing](#-automated-testing)
 - [Production Deployment](#-production-deployment)
 - [License](#-license)
 
@@ -261,12 +260,11 @@ npm run dev
 
 ---
 
-## 🧪 Automated Testing & CI/CD
+## 🧪 Automated Testing
 
-The repository includes a comprehensive automated test suite and continuous integration pipeline:
+The repository includes an automated backend integration test suite:
 
 - **Integration Testing**: Powered by `@SpringBootTest` and `@Transactional` rollbacks with in-memory H2 persistence (`UrlServiceIntegrationTest.java`).
-- **CI/CD Pipeline**: GitHub Actions workflow automatically builds, tests, and verifies both frontend and backend on every commit and pull request.
 
 ```bash
 # Run backend test suite locally
