@@ -1,4 +1,4 @@
-# ⚡ LinkSnap: Scalable URL Shortener & Real-Time Analytics Engine
+# LinkSnap: Scalable URL Shortener & Real-Time Analytics Engine
 
 [![Java 21](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)](https://openjdk.org)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2.5-6DB33F?logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
@@ -11,61 +11,61 @@
 
 ---
 
-## 📑 Table of Contents
-- [Architecture Overview](#-architecture-overview)
-- [Key Engineering Decisions](#-key-engineering-decisions)
-- [Data Model & ER Diagram](#-data-model--er-diagram)
-- [Features](#-features)
-- [API Reference](#-api-reference)
-- [Local Development Setup](#-local-development-setup)
-- [Automated Testing](#-automated-testing)
-- [Production Deployment](#-production-deployment)
-- [License](#-license)
+## Table of Contents
+- [Architecture Overview](#architecture-overview)
+- [Key Engineering Decisions](#key-engineering-decisions)
+- [Data Model and ER Diagram](#data-model-and-er-diagram)
+- [Features](#features)
+- [API Reference](#api-reference)
+- [Local Development Setup](#local-development-setup)
+- [Automated Testing](#automated-testing)
+- [Production Deployment](#production-deployment)
+- [License](#license)
 
 ---
 
-## 🏗️ Architecture Overview
+## Architecture Overview
 
 The system follows a clean, decoupled 3-tier architecture with an API gateway pattern and stateless token authorization:
 
 ```mermaid
-graph TD
-    subgraph Client Tier
+flowchart TD
+    subgraph ClientTier["Client Tier"]
         Browser["Web Browser (React 19 SPA)"]
         PublicUser["Public Web Traffic"]
     end
 
-    subgraph Application Tier
-        Vite["Vite Reverse Proxy (:5173)"]
+    subgraph ApplicationTier["Application Tier"]
+        Vite["Vite Reverse Proxy (Port 5173)"]
         SecurityFilter["Spring Security 6 (JwtAuthFilter)"]
         AuthCtrl["AuthController (/api/auth)"]
         UrlCtrl["UrlController (/api/urls)"]
-        RedirectCtrl["RedirectController (/{shortCode})"]
+        RedirectCtrl["RedirectController (/:shortCode)"]
         AnalyticsCtrl["AnalyticsService (/analytics)"]
     end
 
-    subgraph Data Tier
+    subgraph DataTier["Data Tier"]
         Postgres[("PostgreSQL 16 Database")]
         Index[("B-Tree Index on short_code")]
     end
 
-    Browser -->|REST API Requests| Vite
+    Browser -->|"REST API Requests"| Vite
     Vite --> SecurityFilter
-    PublicUser -->|Click Short URL| RedirectCtrl
+    PublicUser -->|"Click Short URL"| RedirectCtrl
     SecurityFilter --> AuthCtrl
     SecurityFilter --> UrlCtrl
     SecurityFilter --> AnalyticsCtrl
 
     UrlCtrl --> Postgres
     AnalyticsCtrl --> Postgres
-    RedirectCtrl -->|O(1) Lookup| Index
-    RedirectCtrl -->|302 Temporary Redirect| PublicUser
-    RedirectCtrl -.->|Async Click Event Logging| Postgres
+    RedirectCtrl -->|"O(1) Lookup"| Index
+    RedirectCtrl -->|"302 Temporary Redirect"| PublicUser
+    RedirectCtrl -.->|"Async Click Event Logging"| Postgres
 ```
 
 ---
 
-## 💡 Key Engineering Decisions
+## Key Engineering Decisions
 
 ### 1. $O(1)$ Redirection Lookup Strategy
 Redirect operations form >90% of traffic in URL shortening systems. To ensure sub-millisecond response times:
@@ -90,7 +90,7 @@ Instead of standard MD5/SHA-256 truncation (which incurs collision probability r
 
 ---
 
-## 🗄️ Data Model & ER Diagram
+## Data Model and ER Diagram
 
 ```mermaid
 erDiagram
@@ -126,7 +126,7 @@ erDiagram
 
 ---
 
-## ✨ Features
+## Features
 
 - **⚡ Instant URL Shortening**: High-throughput shortening with automatic collision avoidance.
 - **🎯 Custom Branded Slugs**: Users can customize short links (e.g., `linksnap.app/custom-slug`).
@@ -139,9 +139,9 @@ erDiagram
 
 ---
 
-## 🌐 API Reference
+## API Reference
 
-### 🔐 Authentication Endpoints
+### Authentication Endpoints
 
 #### Register a New User
 ```bash
@@ -166,7 +166,7 @@ curl -X POST http://localhost:8080/api/auth/login \
 
 ---
 
-### 🔗 URL Management Endpoints
+### URL Management Endpoints
 *(Requires `Authorization: Bearer <JWT_TOKEN>`)*
 
 #### Create Short URL
@@ -219,7 +219,7 @@ curl -X GET http://localhost:8080/api/urls/1/analytics \
 
 ---
 
-## 🚀 Local Development Setup
+## Local Development Setup
 
 ### Prerequisites
 - **JDK 21** or higher
@@ -260,7 +260,7 @@ npm run dev
 
 ---
 
-## 🧪 Automated Testing
+## Automated Testing
 
 The repository includes an automated backend integration test suite:
 
@@ -274,7 +274,7 @@ mvn test
 
 ---
 
-## ☁️ Production Deployment
+## Production Deployment
 
 Configured for one-click deployment on **[Railway](https://railway.app)**:
 
@@ -288,13 +288,13 @@ Configured for one-click deployment on **[Railway](https://railway.app)**:
 
 ---
 
-## 📄 License
+## License
 
 This project is open-source and available under the [MIT License](LICENSE).
 
 ---
 
-### 👨‍💻 Author & Contact
+### Author and Contact
 **Samith Sinde**  
 GitHub: [@sindesamith294](https://github.com/sindesamith294)  
 Email: [sindesamith294@gmail.com](mailto:sindesamith294@gmail.com)
